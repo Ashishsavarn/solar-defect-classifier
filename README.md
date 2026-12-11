@@ -12,7 +12,7 @@ Classify one panel image as clean, crack, hotspot, dust or electrical damage. Th
 4. For a first run leave ZIP unset and run section 4. If no images exist, it creates 40 JPEGs per class in Drive. A second run skips generation when images exist. Use a fresh folder after an interrupted generation.
 5. Run section 5 for five epochs of the baseline CNN. Each epoch writes checkpoints directly to Drive. On a disconnect, reconnect and repeat sections 1–5 with the same dataset and settings. The notebook detects the last checkpoint. To continue longer, raise EPOCHS.
 6. Run section 6 once model selection is finished. Inspect the confusion matrix (rows are true classes) and the report. Macro F1 gives each class equal importance. Weighted F1 accounts for class frequencies.
-7. Run section 7 and follow the preview link. Select **Generated sample** or upload a JPEG, PNG or WebP. The app shows the predicted label, softmax scores, architecture and epoch. These scores are uncalibrated.
+7. Run section 7 and use the app embedded below the first cell. Rerun that cell to refresh the preview. Select **Generated sample** or upload a JPEG, PNG or WebP. The app shows the predicted label, softmax scores, architecture and epoch. These scores are uncalibrated.
 8. For an optional public URL set PUBLIC to True before launching section 7. The notebook downloads the Cloudflare tunnel client. Use only where permitted by the runtime provider. Anyone with the link can submit images through the third-party tunnel. Keep sensitive data private. The link expires when the tunnel stops.
 9. When done, set FINISHED to True in section 8 and run it to stop both processes and flush and unmount Drive. Leave it False during **Run all**.
 
