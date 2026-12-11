@@ -4,6 +4,16 @@
 
 Classify one panel image as clean, crack, hotspot, dust or electrical damage. The included synthetic generator lets you exercise the full workflow before collecting data. Simulated heat spots and burns are visual illustrations. A visible-light photo alone cannot establish panel temperature or electrical safety. Validate with representative field data and qualified inspection before using any predictions.
 
+## Train on real infrared images
+
+[Open the real-data notebook in Colab](https://colab.research.google.com/github/Ashishsavarn/solar-defect-classifier/blob/main/notebooks/colab_infrared.ipynb)
+
+Start a fresh runtime, choose a T4 GPU if available, and run sections 1–4. Authorize Drive. No Kaggle account or manual download is needed. The notebook downloads the [Raptor Maps, Inc. InfraredSolarModules dataset](https://github.com/RaptorMaps/InfraredSolarModules/tree/88e2d1febbcefe401c17ec80b8973f36a02a1653) with its MIT license and checks the pinned archive hash. The archive stays under MyDrive/solar-defect-project/raptormaps-ir and its models subfolder holds checkpoints and reports. The synthetic run stays separate. Repeat setup after a reset and increase EPOCHS to continue training.
+
+Use 24 × 40 grayscale infrared crops of single modules for this model. All 12 original classes are retained. Soiling includes more than dust, and diode anomalies are distinct from general electrical damage. Exact duplicate removal and exclusion of conflicting groups leave 19,972 images. The seeded split is image-level. Site and physical panel independence cannot be verified from the supplied metadata. Training uses inverse square root class weights and 64 × 64 inputs. The notebook includes a held-out example and an optional Streamlit upload interface.
+
+A five-epoch CPU baseline reached 64.72% accuracy and 0.366 macro F1 on 2,996 test images. Soiling F1 was 0.091 and Diode-Multi F1 was 0.069. Treat these results as an initial benchmark. For research, see the [original workshop paper](https://ai4earthscience.github.io/iclr-2020-workshop/papers/ai4earth22.pdf).
+
 ## Start in a browser
 
 1. Open the notebook above and sign in to Google. To keep edits, choose **File → Save a copy in Drive**. If starting from a fork, set REPO_URL and REF to your repository and branch in section 2.

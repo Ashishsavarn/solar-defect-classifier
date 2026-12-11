@@ -34,7 +34,7 @@ def restore(ck, net, optimizer, scheduler, scaler):
     return ck["epoch"]
 
 
-def run_epoch(net, loader, device, scaler, optimizer=None):
+def run_epoch(net, loader, device, scaler, optimizer=None, weights=None):
     training = optimizer is not None
     net.train(training)
     if training and hasattr(net, "features"):
@@ -49,7 +49,7 @@ def run_epoch(net, loader, device, scaler, optimizer=None):
                 optimizer.zero_grad(set_to_none=True)
             with torch.amp.autocast(device.type, enabled=scaler.is_enabled()):
                 logits = net(x)
-                loss = torch.nn.functional.cross_entropy(logits, y)
+                loss = torch.nn.functional.cross_entropy(logits, y, weight=weights)
             if training:
                 scaler.scale(loss).backward()
                 scaler.step(optimizer)
@@ -100,6 +100,10 @@ def train(cfg):
     ]
     if cfg["epochs"] < 1:
         raise ValueError("epochs must be positive")
+    weights = None
+    if cfg.get("balance"):
+        counts = torch.bincount(torch.tensor([label for _, label, _ in parts["train"]]))
+        weights = counts.float().rsqrt().to(device)
     for trial in range(start, len(trials)):
         spec = {**cfg, **trials[trial]}
         torch.manual_seed(cfg["seed"])
@@ -118,7 +122,7 @@ def train(cfg):
         for epoch in range(completed + 1, cfg["epochs"] + 1):
             # Recreate loader order, dropout and augmentation streams after a restart.
             torch.manual_seed(cfg["seed"] + epoch)
-            loss, f1 = run_epoch(net, loaders[0], device, scaler, opt)
+            loss, f1 = run_epoch(net, loaders[0], device, scaler, opt, weights)
             val_loss, score = run_epoch(net, loaders[1], device, scaler)
             row = dict(
                 trial=trial,

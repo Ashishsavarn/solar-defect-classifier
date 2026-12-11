@@ -55,15 +55,25 @@ except Exception:
 st.sidebar.write(meta["config"]["model"])
 st.sidebar.metric("Training epoch", meta["epoch"])
 st.sidebar.caption("Research demo only. Confirm findings with a qualified inspector.")
+infrared = meta["config"].get("dataset") == "RaptorMaps-IR"
+if infrared:
+    st.info(
+        "Infrared model · Upload a grayscale thermal crop of one module, like the Raptor Maps examples. Ordinary photographs are outside this model’s training data."
+    )
 left, right = st.columns([1, 1], gap="large")
 with left:
-    mode = st.radio("Image source", ["Upload", "Generated sample"], horizontal=True)
+    mode = (
+        "Upload"
+        if infrared
+        else st.radio("Image source", ["Upload", "Generated sample"], horizontal=True)
+    )
     if mode == "Upload":
         file = st.file_uploader(
             "Choose a panel image", type=["jpg", "jpeg", "png", "webp"]
         )
         if file is None:
-            st.info("Upload a photo or choose Generated sample to try the demo.")
+            if not infrared:
+                st.info("Upload a photo or choose Generated sample to try the demo.")
             st.stop()
         try:
             with Image.open(file, formats=["JPEG", "PNG", "WEBP"]) as im:
@@ -85,7 +95,9 @@ with left:
     st.image(image, width="stretch")
 with right:
     result = predict(net, image, meta)
-    if result["label"] == "clean":
+    if infrared:
+        st.info("Predicted IR class · " + title(result["label"]))
+    elif result["label"] == "clean":
         st.success("Panel Status: Clean")
     else:
         st.warning("Defect Detected: " + title(result["label"]))
