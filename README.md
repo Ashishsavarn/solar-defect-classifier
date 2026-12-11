@@ -1,6 +1,6 @@
 # Solar Panel Defect Classification Using Deep Learning
 
-[Open the training and demo notebook in Colab](https://colab.research.google.com/github/Ashishsavarn/solar-defect-classifier/blob/work/notebooks/colab_train_and_app.ipynb)
+[Open the training and demo notebook in Colab](https://colab.research.google.com/github/Ashishsavarn/solar-defect-classifier/blob/main/notebooks/colab_train_and_app.ipynb)
 
 Classify one panel image as clean, crack, hotspot, dust or electrical damage. The included synthetic generator lets you exercise the full workflow before collecting data. Simulated heat spots and burns are visual illustrations. A visible-light photo alone cannot establish panel temperature or electrical safety. Validate with representative field data and qualified inspection before using any predictions.
 
