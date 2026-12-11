@@ -1,0 +1,25 @@
+data_dir: data
+output_dir: models
+resume: false
+class_names: [clean, crack, hotspot, dust, electrical_damage]
+seed: 42
+split: [0.70, 0.15, 0.15]
+image_size: 224
+samples_per_class: 40
+batch_size: 16
+workers: 0
+epochs: 5
+model: baseline_cnn
+pretrained: true
+# -1 trains all feature blocks, 0 freezes all, positive N trains the last N.
+fine_tune_blocks: 0
+lr: 0.001
+weight_decay: 0.0001
+dropout: 0.3
+amp: true
+tune: false
+grid:
+  model: [baseline_cnn, mobilenet_v2, efficientnet_b0]
+  lr: [0.001, 0.0003]
+  weight_decay: [0.0001, 0.001]
+  dropout: [0.2, 0.4]
